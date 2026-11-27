@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────────────────────────────────
+# SÓ SOBE PARA O GITHUB O QUE O APP PRECISA.
+# Tudo é bloqueado por padrão e só os itens com "!" são liberados.
+# Planilhas, relatórios, backups, logos soltos e qualquer arquivo novo na raiz
+# NÃO sobem, a não ser que sejam liberados aqui de propósito.
+# ─────────────────────────────────────────────────────────────────────────
+/*
+!/.gitignore
+!/index.html
+!/manifest.json
+!/css/
+!/js/
+!/icons/
+!/sql/
+
+# Scripts de uso único (diagnóstico) ficam só no computador
+/sql/diagnostico*.sql
+
+# Nunca subir, mesmo dentro das pastas liberadas
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.pdf
+*.zip
+*.bak
+*.log
+.env
+.env.*
+*secret*
+*segredo*
+*senha*
+*service_role*
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -46,6 +46,7 @@ function renderDashboard() {
   `;
   ligarBarraNavegacaoSuperior();
 
+  DASH_MANUT_CARREGADO = false; // busca a manutenção de novo a cada vez que o Dashboard é aberto
   ['dash-data-ini','dash-data-fim','dash-veiculo','dash-motorista'].forEach(id => {
     qs('#' + id).addEventListener('change', renderDashboardConteudo);
   });
@@ -98,6 +99,10 @@ function renderDashboardConteudo() {
 
   html += `<div class="divider"></div><div class="section-title">Últimas viagens lançadas</div>
     <div id="dash-ultimas"></div>`;
+
+  html += `<div class="divider"></div><div class="section-title">Manutenção — peças, mão de obra e pneus</div>
+    <div class="caption">Usa os filtros de data e caminhão acima (o filtro de motorista não vale para a manutenção).</div>
+    <div id="dash-manut"></div>`;
 
   conteudo.innerHTML = html;
 
@@ -162,4 +167,7 @@ function renderDashboardConteudo() {
       <td class="lanc-valor pos">${fmtBRL(v.faturamento)}</td><td>${badgeStatus(v.status)}</td>
     </tr>`).join('')}</tbody></table>`;
   }
+
+  // Manutenção (painel definido em tab_manutencao.js)
+  mostrarManutencaoNoDashboard(qs('#dash-manut'), qs('#dash-data-ini').value, qs('#dash-data-fim').value, veiculoSel);
 }

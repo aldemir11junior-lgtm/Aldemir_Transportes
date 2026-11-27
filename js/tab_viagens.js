@@ -8,6 +8,7 @@ function renderViagens() {
   box.innerHTML = `
     ${barraNavegacaoSuperior()}
     <div class="page-title">Viagens</div>
+    ${STATE.usuario.perfil !== 'gerente' ? '<div class="caption">Você vê somente as viagens lançadas por você.</div>' : ''}
     <div class="login-abas" style="max-width:420px;">
       <button class="login-aba-btn ${VIAGENS_SUBABA === 'nova' ? 'active' : ''}" data-sub="nova">Nova viagem</button>
       <button class="login-aba-btn ${VIAGENS_SUBABA === 'lista' ? 'active' : ''}" data-sub="lista">Lançamentos</button>
@@ -124,7 +125,7 @@ async function renderFormularioViagem(container, viagem, aoSalvar) {
     <button class="btn btn-primary btn-block" id="vg-salvar-${sufixo}">Salvar viagem</button>
   `;
 
-  qs(`#vg-salvar-${sufixo}`).addEventListener('click', () => salvarViagem(container, viagem, sufixo, aoSalvar));
+  qs(`#vg-salvar-${sufixo}`, container).addEventListener('click', () => salvarViagem(container, viagem, sufixo, aoSalvar));
 }
 
 async function salvarViagem(container, viagem, sufixo, aoSalvar) {

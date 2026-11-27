@@ -139,6 +139,7 @@ function baixarBlob(blob, nomeArquivo) {
 function imprimirTabela(titulo, linhas, cabecalho, colunas) {
   const linhasHtml = linhas.map(l => `<tr>${linhaFormatadaExport(l, colunas).map(v => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('');
   const win = window.open('', '_blank');
+  if (!win) { alert('O navegador bloqueou a janela de impressão. Libere pop-ups para este site e tente de novo.'); return; }
   win.document.write(`
     <html><head><title>${escapeHtml(titulo)}</title>
     <style>
@@ -154,10 +155,12 @@ function imprimirTabela(titulo, linhas, cabecalho, colunas) {
     <p>Gerado em ${fmtDataBR(dataISO(hojeBr()))}</p>
     <table><thead><tr>${cabecalho.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
     <tbody>${linhasHtml}</tbody></table>
-    <script>window.onload = () => window.print();</script>
     </body></html>
   `);
   win.document.close();
+  // A política de segurança (CSP) não deixa rodar <script> dentro da janela; o print é chamado daqui.
+  win.focus();
+  win.print();
 }
 
 // ─── CACHE DE CIDADES (MS, SP, PR — localStorage, equivalente ao json em disco) ──

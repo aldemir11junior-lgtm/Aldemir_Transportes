@@ -142,3 +142,143 @@ table.tabela-simples td { padding: 8px; border-bottom: 1px solid var(--border); 
   .btn { min-height: 44px; }
   #tela-menu { padding-top: 60px; }
 }
+
+/* ═════════════════════════════════════════════════════════════════════
+   MANUTENÇÃO (peças, mão de obra, pneus)
+   ═════════════════════════════════════════════════════════════════════ */
+.manut-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 6px 0 18px; }
+.manut-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px 12px; border-radius: 14px; border: 1.5px solid var(--border); background: linear-gradient(135deg, var(--card-bg), #16213b); color: var(--text-sub); cursor: pointer; transition: transform .1s, border-color .15s, background .15s; font-family: inherit; }
+.manut-tab:hover { transform: translateY(-1px); border-color: rgba(45,212,191,.45); }
+.manut-tab.active { background: linear-gradient(135deg, #0f3d3a, #12304a); border-color: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(45,212,191,.15); }
+.manut-tab-ic svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.manut-tab.active .manut-tab-ic { color: var(--accent); }
+.manut-tab-t { font-weight: 700; font-size: 0.98rem; }
+.manut-tab-n { font-size: 0.7rem; color: var(--text-muted); }
+.manut-tab-n.alerta { color: #fbbf24; font-weight: 700; }
+@media (max-width: 700px) {
+  .manut-tabs { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .manut-tab { padding: 10px 4px; }
+  .manut-tab-ic svg { width: 24px; height: 24px; }
+  .manut-tab-t { font-size: 0.85rem; }
+}
+.manut-subabas { flex-wrap: wrap; max-width: 720px; }
+.manut-subabas .login-aba-btn { min-width: 130px; }
+
+.manut-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.manut-card-titulo { font-size: 0.82rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+details.manut-card > summary { cursor: pointer; list-style: none; margin-bottom: 0; }
+details.manut-card[open] > summary { margin-bottom: 12px; }
+.manut-item { background: rgba(15,23,42,.55); border: 1px dashed rgba(45,212,191,.35); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.manut-item-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 700; color: var(--text-main); }
+.manut-dica { font-size: 0.8rem; color: #a5f3fc; margin-top: 4px; line-height: 1.45; }
+.manut-dica:empty { display: none; }
+.campo-dica { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+.campo-dica:empty { display: none; }
+.manut-total { text-align: right; font-size: 1.05rem; margin: 10px 0 12px; color: var(--text-sub); }
+.manut-total b { color: #fff; font-size: 1.25rem; }
+.manut-check { display: flex !important; align-items: center; gap: 6px; margin-top: 6px; font-weight: 500 !important; cursor: pointer; }
+.manut-check input { width: auto !important; }
+.field input[readonly] { opacity: .75; }
+.btn-xs { padding: 4px 9px; font-size: 0.74rem; border-radius: 6px; }
+.manut-rodape { display: flex; justify-content: flex-end; margin-top: 24px; }
+
+.manut-filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.manut-resumo-lista { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 6px 0 4px; color: var(--text-sub); }
+.manut-resumo-lista .manut-export { margin-left: auto; }
+.manut-export { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabela-rolagem { overflow-x: auto; }
+table.tabela-simples td.acoes { white-space: nowrap; }
+table.tabela-simples td.acoes .btn { margin-left: 4px; }
+table.tabela-simples td .caption { margin: 2px 0 0; font-size: 0.72rem; }
+
+.kpi-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
+.badge-vencido { background: #4a1616; color: #f87171; }
+.badge-proximo { background: #402e15; color: #fbbf24; }
+.badge-ok { background: #163d2b; color: #4ade80; }
+
+.manut-atencao { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .manut-atencao { grid-template-columns: 1fr; } }
+.manut-linha-alerta { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+.manut-linha-alerta:last-child { border-bottom: none; }
+.manut-linha-alerta .caption { margin: 2px 0 0; }
+.manut-chart-titulo { font-size: 0.8rem; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+
+.tag-origem { display: inline-block; font-size: 0.66rem; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-right: 4px; text-transform: uppercase; letter-spacing: .03em; }
+.tag-peca { background: rgba(45,212,191,.15); color: #2DD4BF; }
+.tag-servico { background: rgba(96,165,250,.15); color: #60a5fa; }
+.tag-pneu { background: rgba(243,156,18,.15); color: #f39c12; }
+.manut-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.manut-chip { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 5px 10px; font-size: 0.8rem; }
+
+/* Linha do tempo (histórico do veículo) */
+.manut-timeline { border-left: 2px solid rgba(45,212,191,.35); margin-left: 8px; padding-left: 16px; }
+.tl-mes { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 6px; color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: .05em; }
+.tl-mes b { color: var(--text-sub); font-size: 0.8rem; }
+.tl-item { position: relative; display: grid; grid-template-columns: 88px 1fr auto; gap: 10px; padding: 8px 10px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 6px; font-size: 0.85rem; }
+.tl-item::before { content: ''; position: absolute; left: -23px; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.tl-item.tl-servico::before { background: #60a5fa; }
+.tl-item.tl-pneu::before { background: #f39c12; }
+.tl-data { color: var(--text-sub); font-size: 0.78rem; }
+.tl-valor { font-weight: 700; color: #f87171; white-space: nowrap; }
+.tl-corpo .caption { margin: 2px 0 0; }
+@media (max-width: 600px) { .tl-item { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Pneus: mapa da frota */
+.pneu-frota { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+.pneu-frota-item { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-bg); color: var(--text-sub); cursor: pointer; font-family: inherit; font-size: 0.75rem; }
+.pneu-frota-item b { color: #fff; font-size: 0.92rem; }
+.pneu-frota-item.active { border-color: var(--accent); background: #0f3d3a; }
+.txt-crit { color: #f87171; font-style: normal; font-weight: 700; }
+.txt-aten { color: #fbbf24; font-style: normal; font-weight: 700; }
+.pneu-mapa-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+@media (max-width: 800px) { .pneu-mapa-wrap { grid-template-columns: 1fr; } }
+.pneu-mapa { background: radial-gradient(ellipse at top, #1c2c47, #121c30); border: 1px solid var(--border); border-radius: 16px; padding: 14px 10px 18px; }
+.pneu-mapa-frente { text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); letter-spacing: .08em; margin-bottom: 8px; }
+.pneu-mapa.cavalo .pneu-mapa-frente { background: rgba(45,212,191,.08); border: 1px solid rgba(45,212,191,.25); border-radius: 18px 18px 6px 6px; max-width: 220px; margin: 0 auto 12px; padding: 10px 0; }
+.pneu-eixo { display: grid; grid-template-columns: 1fr minmax(70px, 140px) 1fr; align-items: center; gap: 8px; margin: 12px 0; }
+.pneu-lado { display: flex; gap: 6px; }
+.pneu-lado:first-child { justify-content: flex-end; }
+.pneu-eixo-barra { height: 10px; background: linear-gradient(180deg, #475569, #334155); border-radius: 5px; position: relative; }
+.pneu-eixo-barra span { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); font-size: 0.66rem; color: var(--text-muted); white-space: nowrap; }
+.pneu-slot { width: 62px; height: 96px; border-radius: 12px; border: 2px solid #475569; background: repeating-linear-gradient(0deg, #1f2937 0 6px, #111827 6px 12px); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; font-family: inherit; padding: 2px; transition: transform .1s; }
+.pneu-slot:hover { transform: scale(1.05); }
+.pneu-slot .pneu-pos { font-size: 0.62rem; color: #cbd5e1; font-weight: 700; }
+.pneu-slot .pneu-num { font-size: 0.78rem; font-weight: 800; word-break: break-all; text-align: center; line-height: 1.05; }
+.pneu-slot .pneu-sulco { font-size: 0.64rem; padding: 1px 5px; border-radius: 6px; background: rgba(0,0,0,.45); }
+.pneu-slot.nivel-ok { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.25) inset; }
+.pneu-slot.nivel-atencao { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,.3) inset; }
+.pneu-slot.nivel-critico { border-color: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,.45); }
+.pneu-slot.nivel-sem { border-color: #64748b; }
+.pneu-slot.vazio { background: transparent; border: 2px dashed #475569; color: var(--text-muted); }
+.pneu-slot.vazio .pneu-num { font-size: 0.66rem; font-weight: 600; }
+.pneu-slot.vazio:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 520px) {
+  .pneu-slot { width: 46px; height: 78px; min-height: 0; }
+  .pneu-slot .pneu-num { font-size: 0.66rem; }
+  .pneu-slot .pneu-sulco { font-size: 0.56rem; padding: 1px 3px; white-space: nowrap; }
+  .pneu-slot.vazio .pneu-num { font-size: 0; }
+  .pneu-slot.vazio .pneu-num::after { content: '+'; font-size: 1.1rem; }
+  .pneu-lado { gap: 3px; } .pneu-eixo { gap: 4px; grid-template-columns: 1fr minmax(40px, 80px) 1fr; }
+}
+.pneu-estepes { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--border); flex-wrap: wrap; }
+.pneu-estepes > span { font-size: 0.72rem; color: var(--text-muted); margin-right: 6px; }
+.pneu-num-grande { font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.pneu-legenda { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.72rem; color: var(--text-sub); margin: 6px 0; }
+.pneu-legenda .cor { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.cor.ok { background: #22c55e; } .cor.atencao { background: #f59e0b; } .cor.critico { background: #ef4444; } .cor.sem { background: #64748b; }
+
+/* Pneus: ficha */
+.pneu-ficha-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.pneu-ficha-grid > div { background: rgba(15,23,42,.55); border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 3px; }
+#pn-detalhe, #pl-ficha { margin-top: 16px; }
+.pneu-ficha-grid > div > span { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+.pneu-ficha-grid i.caption { font-style: normal; margin: 0; }
+.pneu-timeline { border-left: 2px solid rgba(243,156,18,.4); margin-left: 6px; padding-left: 14px; }
+.pneu-tl-item { position: relative; display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 7px 0; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+.pneu-tl-item::before { content: ''; position: absolute; left: -21px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: #f39c12; border: 2px solid var(--card-bg); }
+.pneu-tl-item.tl-montagem::before, .pneu-tl-item.tl-rodizio::before { background: #2DD4BF; }
+.pneu-tl-item.tl-desmontagem::before { background: #60a5fa; }
+.pneu-tl-item.tl-descarte::before { background: #ef4444; }
+.pneu-tl-item.tl-inspecao::before { background: #94a3b8; }
+.pneu-tl-data { color: var(--text-sub); font-size: 0.78rem; }
+.pneu-tl-corpo .caption { margin: 2px 0 0; }

@@ -194,12 +194,29 @@ function diasRestantesExclusao(excluidoEm) {
 
 // ─── CARREGAR TUDO DE UMA VEZ (equivalente ao carregar_dados do app.py) ──
 // `viagens` e `abastecimentos` trazem só os ativos; os excluídos ficam em *_excluidas.
+// KM calculado pelo banco (sql/acesso_por_usuario.sql): quem só vê os próprios
+// abastecimentos precisa do hodômetro anterior lançado por outra pessoa.
+// Se as funções ainda não existirem no banco, o app calcula como antes.
+async function carregarKmServidor() {
+  try {
+    const [r1, r2] = await Promise.all([sb.rpc('km_rodado_abastecimentos_app'), sb.rpc('km_atual_veiculos_app')]);
+    if (r1.error || r2.error) return { km_rodado_servidor: null, km_atual_servidor: null };
+    const kmRodado = {}, kmAtual = {};
+    for (const r of r1.data || []) kmRodado[r.id] = r.km_rodado === null ? null : Number(r.km_rodado);
+    for (const r of r2.data || []) kmAtual[r.veiculo_id] = Number(r.km);
+    return { km_rodado_servidor: kmRodado, km_atual_servidor: kmAtual };
+  } catch (e) {
+    return { km_rodado_servidor: null, km_atual_servidor: null };
+  }
+}
+
 async function carregarDados() {
   await purgarExcluidosVencidos();
-  const [motoristas, veiculos, carretas, todasViagens, todosAbastecimentos] = await Promise.all([
-    listarMotoristas(), listarVeiculos(), listarCarretas(), listarViagens(), listarAbastecimentos(),
+  const [motoristas, veiculos, carretas, todasViagens, todosAbastecimentos, km] = await Promise.all([
+    listarMotoristas(), listarVeiculos(), listarCarretas(), listarViagens(), listarAbastecimentos(), carregarKmServidor(),
   ]);
   return {
+    ...km,
     motoristas, veiculos, carretas,
     viagens: todasViagens.filter(v => !v.excluido_em),
     viagens_excluidas: todasViagens.filter(v => v.excluido_em),
@@ -269,6 +286,9 @@ function abastecimentosParaLista(dados) {
     }
     hodometroAnteriorPorVeiculo[a.veiculo_id] = hodometroAtual;
   }
+  // Se o banco calculou com TODOS os abastecimentos (inclusive de outros usuários), vale o do banco.
+  const kmServidor = dados.km_rodado_servidor;
+  if (kmServidor) for (const id of Object.keys(kmRodadoPorId)) if (id in kmServidor) kmRodadoPorId[id] = kmServidor[id];
 
   return (dados.abastecimentos || []).map(a => {
     const litros = parseFloat(a.litros || 0);

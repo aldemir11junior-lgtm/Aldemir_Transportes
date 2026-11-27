@@ -8,6 +8,7 @@ function renderCombustivel() {
   box.innerHTML = `
     ${barraNavegacaoSuperior()}
     <div class="page-title">Combustível</div>
+    ${STATE.usuario.perfil !== 'gerente' ? '<div class="caption">Você vê somente os abastecimentos lançados por você.</div>' : ''}
     <div class="login-abas" style="max-width:420px;">
       <button class="login-aba-btn ${COMB_SUBABA === 'novo' ? 'active' : ''}" data-sub="novo">Novo abastecimento</button>
       <button class="login-aba-btn ${COMB_SUBABA === 'lista' ? 'active' : ''}" data-sub="lista">Lançamentos</button>
@@ -105,7 +106,7 @@ async function renderFormularioAbastecimento(container, abastecimento, aoSalvar)
     <button class="btn btn-primary btn-block" id="ab-salvar-${sufixo}">Salvar abastecimento</button>
   `;
 
-  qs(`#ab-salvar-${sufixo}`).addEventListener('click', () => salvarAbastecimento(container, abastecimento, sufixo, aoSalvar));
+  qs(`#ab-salvar-${sufixo}`, container).addEventListener('click', () => salvarAbastecimento(container, abastecimento, sufixo, aoSalvar));
 }
 
 async function salvarAbastecimento(container, abastecimento, sufixo, aoSalvar) {
